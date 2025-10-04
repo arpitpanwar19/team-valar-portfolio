@@ -1,0 +1,150 @@
+:root {
+    --dark-bg: #000000;
+    --glow-purple: #9f20ff;
+    --glow-red: #ff0000;
+    --light-text: #e0e0e0;
+    --card-bg: rgba(20, 20, 20, 0.5); 
+    --card-border: rgba(159, 32, 255, 0.3); 
+}
+
+body {
+    margin: 0;
+    font-family: 'Rajdhani', sans-serif; 
+    color: var(--light-text);
+    background-color: var(--dark-bg);
+    
+    background-image: 
+        linear-gradient(rgba(255, 0, 0, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+header {
+    background-color: rgba(0, 0, 0, 0.7); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+}
+
+.logo-text {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 1.8rem;
+    color: #fff;
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px var(--glow-purple),
+        0 0 15px var(--glow-purple);
+}
+
+.main-nav a {
+    color: var(--light-text);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600; 
+    font-size: 1.1rem;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px var(--glow-red);
+}
+
+.content-section {
+    padding: 4rem 2rem;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif; /* New heading font */
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #fff;
+    /* Neon Glow Effect */
+    text-shadow: 
+        0 0 4px #fff,
+        0 0 6px var(--glow-purple),
+        0 0 10px var(--glow-purple);
+}
+
+.card-gallery {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    /* Glassmorphism Effect */
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    padding: 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Stronger lift effect */
+    border-color: rgba(159, 32, 255, 0.7);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+.social-link {
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
+    color: var(--glow-purple);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--glow-red);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #000;
+    border-top: 1px solid var(--card-border);
+}
+
+@media (min-width: 768px) {
+ .card-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+ .content-section {
+        padding: 5rem;
+    }
+ .card-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
